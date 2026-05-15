@@ -1,0 +1,253 @@
+openapi: 3.0.3
+info:
+  title: Classroom Booking API
+  version: 1.0.0
+  description: REST API для бронирования учебных аудиторий.
+servers:
+  - url: http://localhost:8080
+paths:
+  /api/health:
+    get:
+      summary: Проверка состояния
+      responses:
+        "200":
+          description: Сервис работает
+  /api/rooms/:
+    get:
+      summary: Список аудиторий
+      responses:
+        "200":
+          description: Список аудиторий
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Room"
+    post:
+      summary: Создание аудитории
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateRoom"
+      responses:
+        "201":
+          description: Аудитория создана
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Room"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/bookings/:
+    get:
+      summary: Список бронирований
+      responses:
+        "200":
+          description: Список бронирований
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Booking"
+    post:
+      summary: Создание бронирования
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateBooking"
+      responses:
+        "201":
+          description: Бронирование создано
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /api/bookings/{id}:
+    get:
+      summary: Получение бронирования
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: Бронирование найдено
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    delete:
+      summary: Удаление бронирования
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "204":
+          description: Бронирование удалено
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /api/bookings/{id}/cancel:
+    patch:
+      summary: Отмена бронирования
+      parameters:
+        - $ref: "#/components/parameters/ID"
+      responses:
+        "200":
+          description: Бронирование отменено
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Booking"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+  /metrics:
+    get:
+      summary: Метрики Prometheus
+      responses:
+        "200":
+          description: Текстовые метрики
+components:
+  parameters:
+    ID:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+  responses:
+    BadRequest:
+      description: Ошибка входных данных
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    NotFound:
+      description: Запись не найдена
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    Conflict:
+      description: Конфликт бронирования
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+  schemas:
+    CreateRoom:
+      type: object
+      required: [name, building, floor, capacity]
+      properties:
+        name:
+          type: string
+          minLength: 3
+          maxLength: 80
+          example: Лекционная 204
+        building:
+          type: string
+          minLength: 1
+          maxLength: 60
+          example: Главный
+        floor:
+          type: integer
+          minimum: -2
+          maximum: 50
+          example: 2
+        capacity:
+          type: integer
+          minimum: 1
+          maximum: 300
+          example: 40
+        equipment:
+          type: array
+          maxItems: 20
+          items:
+            type: string
+            minLength: 1
+            maxLength: 40
+          example: [проектор, доска]
+    Room:
+      allOf:
+        - $ref: "#/components/schemas/CreateRoom"
+        - type: object
+          required: [id, created_at, updated_at]
+          properties:
+            id:
+              type: string
+              format: uuid
+            created_at:
+              type: string
+              format: date-time
+            updated_at:
+              type: string
+              format: date-time
+    CreateBooking:
+      type: object
+      required: [room_id, title, organizer, email, participants, starts_at, ends_at]
+      properties:
+        room_id:
+          type: string
+          format: uuid
+        title:
+          type: string
+          minLength: 3
+          maxLength: 120
+        organizer:
+          type: string
+          minLength: 2
+          maxLength: 80
+        email:
+          type: string
+          format: email
+          minLength: 5
+          maxLength: 120
+        participants:
+          type: integer
+          minimum: 1
+          maximum: 300
+        starts_at:
+          type: string
+          format: date-time
+        ends_at:
+          type: string
+          format: date-time
+    Booking:
+      allOf:
+        - $ref: "#/components/schemas/CreateBooking"
+        - type: object
+          required: [id, status, created_at, updated_at]
+          properties:
+            id:
+              type: string
+              format: uuid
+            status:
+              type: string
+              enum: [active, cancelled, completed]
+            created_at:
+              type: string
+              format: date-time
+            updated_at:
+              type: string
+              format: date-time
+    Error:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string

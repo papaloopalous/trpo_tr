@@ -1,0 +1,5 @@
+{"time":"2026-05-15T17:24:21.59090633Z","level":"INFO","msg":"server started","addr":":8080"}
+{"time":"2026-05-15T17:24:24.384306832Z","level":"INFO","msg":"request","method":"GET","path":"/api/rooms/","status":200,"duration":2584495}
+{"time":"2026-05-15T17:24:24.409908945Z","level":"INFO","msg":"request","method":"GET","path":"/api/bookings/","status":200,"duration":1447228}
+{"time":"2026-05-15T17:24:24.421781181Z","level":"INFO","msg":"request","method":"GET","path":"/favicon.ico","status":404,"duration":111526}
+{"time":"2026-05-15T17:24:28.139020453Z","level":"INFO","msg":"request","method":"GET","path":"/metrics","status":200,"duration":1316482}

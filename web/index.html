@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Аудитории</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="topbar">
+      <div>
+        <p class="eyebrow">учебные аудитории</p>
+        <h1>Бронирование аудиторий</h1>
+      </div>
+      <a class="link" href="/swagger">Swagger</a>
+    </section>
+
+    <section class="grid">
+      <form id="room-form" class="panel">
+        <h2>Новая аудитория</h2>
+        <label>Название<input name="name" required minlength="3" maxlength="80" placeholder="Лекционная 204"></label>
+        <label>Корпус<input name="building" required maxlength="60" placeholder="Главный"></label>
+        <div class="row">
+          <label>Этаж<input name="floor" required type="number" min="-2" max="50" value="2"></label>
+          <label>Мест<input name="capacity" required type="number" min="1" max="300" value="40"></label>
+        </div>
+        <label>Оборудование<input name="equipment" maxlength="120" placeholder="проектор, доска"></label>
+        <button type="submit">Добавить</button>
+      </form>
+
+      <form id="booking-form" class="panel">
+        <h2>Новое бронирование</h2>
+        <label>Аудитория<select name="room_id" required></select></label>
+        <label>Тема<input name="title" required minlength="3" maxlength="120" placeholder="Семинар"></label>
+        <div class="row">
+          <label>Организатор<input name="organizer" required minlength="2" maxlength="80" placeholder="Иван Петров"></label>
+          <label>Почта<input name="email" required type="email" maxlength="120" placeholder="ivan@example.com"></label>
+        </div>
+        <label>Участников<input name="participants" required type="number" min="1" max="300" value="12"></label>
+        <div class="row">
+          <label>Начало<input name="starts_at" required type="datetime-local"></label>
+          <label>Конец<input name="ends_at" required type="datetime-local"></label>
+        </div>
+        <button type="submit">Забронировать</button>
+      </form>
+    </section>
+
+    <section class="panel wide">
+      <div class="section-head">
+        <h2>Аудитории</h2>
+        <button id="refresh" type="button">Обновить</button>
+      </div>
+      <div id="rooms" class="cards"></div>
+    </section>
+
+    <section class="panel wide">
+      <h2>Бронирования</h2>
+      <div id="bookings" class="cards"></div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
