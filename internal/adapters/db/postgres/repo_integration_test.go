@@ -5,9 +5,9 @@ package postgres
 import (
 	"context"
 	"errors"
-	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"testing"
 	"time"
 
@@ -15,14 +15,14 @@ import (
 	"github.com/papaloopalous/trpo/internal/domain/entity"
 	"github.com/papaloopalous/trpo/internal/domain/service"
 	clientpostgres "github.com/papaloopalous/trpo/pkg/client/postgres"
+	"github.com/testcontainers/testcontainers-go"
+	tcpostgres "github.com/testcontainers/testcontainers-go/modules/postgres"
+	"github.com/testcontainers/testcontainers-go/wait"
 )
 
 func TestRepositoryIntegration(t *testing.T) {
 	ctx := context.Background()
-	dsn := os.Getenv("INTEGRATION_DATABASE_URL")
-	if dsn == "" {
-		t.Skip("INTEGRATION_DATABASE_URL is empty")
-	}
+	dsn := startPostgres(t, ctx)
 	db, err := clientpostgres.New(ctx, dsn)
 	if err != nil {
 		t.Fatalf("database error: %v", err)
@@ -101,4 +101,41 @@ func migrationsDir(t *testing.T) string {
 		t.Fatal("caller not found")
 	}
 	return filepath.Join(filepath.Dir(file), "../../../..", "migrations")
+}
+
+func startPostgres(t *testing.T, ctx context.Context) string {
+	t.Helper()
+	container, err := tcpostgres.Run(ctx,
+		"postgres:17-alpine",
+		tcpostgres.WithDatabase("classrooms"),
+		tcpostgres.WithUsername("postgres"),
+		tcpostgres.WithPassword("postgres"),
+		testcontainers.WithWaitStrategy(wait.ForLog("database system is ready to accept connections").
+			WithOccurrence(2).
+			WithStartupTimeout(30*time.Second)),
+	)
+	if err != nil {
+		if dockerUnavailable(err) {
+			t.Skipf("docker is unavailable: %v", err)
+		}
+		t.Fatalf("postgres container error: %v", err)
+	}
+	t.Cleanup(func() {
+		_ = container.Terminate(ctx)
+	})
+
+	dsn, err := container.ConnectionString(ctx, "sslmode=disable")
+	if err != nil {
+		t.Fatalf("connection string error: %v", err)
+	}
+	return dsn
+}
+
+func dockerUnavailable(err error) bool {
+	text := strings.ToLower(err.Error())
+	return strings.Contains(text, "permission denied") ||
+		strings.Contains(text, "cannot connect") ||
+		strings.Contains(text, "failed to create docker provider") ||
+		strings.Contains(text, "docker daemon") ||
+		strings.Contains(text, "no such file or directory")
 }

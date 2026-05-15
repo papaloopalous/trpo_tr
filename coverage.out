@@ -1,4 +1,13 @@
 mode: count
+github.com/papaloopalous/trpo/internal/config/config.go:18.20,28.2 1 1
+github.com/papaloopalous/trpo/internal/config/config.go:30.46,32.17 2 8
+github.com/papaloopalous/trpo/internal/config/config.go:32.17,34.3 1 1
+github.com/papaloopalous/trpo/internal/config/config.go:35.2,35.14 1 7
+github.com/papaloopalous/trpo/internal/config/config.go:38.68,40.17 2 4
+github.com/papaloopalous/trpo/internal/config/config.go:40.17,42.3 1 1
+github.com/papaloopalous/trpo/internal/config/config.go:43.2,44.16 2 3
+github.com/papaloopalous/trpo/internal/config/config.go:44.16,46.3 1 1
+github.com/papaloopalous/trpo/internal/config/config.go:47.2,47.15 1 2
 github.com/papaloopalous/trpo/internal/domain/entity/booking.go:67.119,75.33 2 2
 github.com/papaloopalous/trpo/internal/domain/entity/booking.go:75.33,77.18 2 3
 github.com/papaloopalous/trpo/internal/domain/entity/booking.go:77.18,79.4 1 2
@@ -53,15 +62,6 @@ github.com/papaloopalous/trpo/internal/domain/entity/booking.go:190.49,191.37 1 
 github.com/papaloopalous/trpo/internal/domain/entity/booking.go:191.37,193.3 1 1
 github.com/papaloopalous/trpo/internal/domain/entity/booking.go:194.2,196.12 3 1
 github.com/papaloopalous/trpo/internal/domain/entity/booking.go:199.34,201.2 1 2
-github.com/papaloopalous/trpo/internal/config/config.go:18.20,28.2 1 1
-github.com/papaloopalous/trpo/internal/config/config.go:30.46,32.17 2 8
-github.com/papaloopalous/trpo/internal/config/config.go:32.17,34.3 1 1
-github.com/papaloopalous/trpo/internal/config/config.go:35.2,35.14 1 7
-github.com/papaloopalous/trpo/internal/config/config.go:38.68,40.17 2 4
-github.com/papaloopalous/trpo/internal/config/config.go:40.17,42.3 1 1
-github.com/papaloopalous/trpo/internal/config/config.go:43.2,44.16 2 3
-github.com/papaloopalous/trpo/internal/config/config.go:44.16,46.3 1 1
-github.com/papaloopalous/trpo/internal/config/config.go:47.2,47.15 1 2
 github.com/papaloopalous/trpo/internal/usecase/booking.go:24.125,29.30 1 13
 github.com/papaloopalous/trpo/internal/usecase/booking.go:29.30,29.57 1 1
 github.com/papaloopalous/trpo/internal/usecase/booking.go:31.2,31.33 1 13
